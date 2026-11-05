@@ -1,6 +1,25 @@
 {
   "projects": [
     {
+      "title": "Trendzo",
+      "thumbnail": "/Images/trendzo.png",
+      "technologies": [
+        "React js",
+        "Node js",
+        "MongoDB",
+        "Express Js",
+        "Tailwindcss"
+      ],
+      "completionDate": "2026-5",
+      "summary": "A full-stack E-commerce platform built with React, Node.js, Express, and MongoDB.",
+      "liveDemoUrl": "https://trendzo.netlify.app/",
+      "sourceCodeUrl": "",
+      "features": ["Responsive design", "Authentication system"],
+      "role": "Full Stack Developer",
+      "duration": "6 months",
+      "teamSize": 1
+    },
+    {
       "title": "Rojgaar Link",
       "thumbnail": "/Images/rojgaar-link.png",
       "technologies": [
