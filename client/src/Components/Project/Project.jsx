@@ -1,119 +1,94 @@
 import React, { useRef } from "react";
 import { motion, useInView } from "framer-motion";
+import { ArrowUpRight, ExternalLink } from "lucide-react";
 
-// data
-import projectsOBj from "../../data/projects.json";
-
-// Utils
-import { formatDate } from "../../Utils/DataManager";
-
-// Components
-import { ToolTip } from "../TootTip";
+import projectsObj from "../../data/projects.json";
 
 const Project = () => {
-  const projectsRef = useRef(projectsOBj.projects.map(() => React.createRef()));
+  const projectsRef = useRef(projectsObj.projects.map(() => React.createRef()));
 
   return (
-    <section id="projects" className="w-full">
-      <h2 className="text-2xl text-white text-center mb-2">
-        Featured Projects
-      </h2>
+    <section id="projects" className="w-full py-16">
+      <div className="mb-10 text-center">
+        <p className="mb-2 text-xs font-semibold uppercase tracking-[0.32em] text-secondary">
+          Selected work
+        </p>
+        <h2 className="text-3xl font-semibold text-white sm:text-4xl">
+          Featured Projects
+        </h2>
+      </div>
 
-      {/* Project Container */}
-      <div className="w-full flex flex-row flex-wrap justify-around items-center gap-5">
-        {projectsOBj.projects.map((project, index) => {
+      <div className="mx-auto grid w-full max-w-6xl grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3">
+        {projectsObj.projects.map((project, index) => {
           const ref = projectsRef.current[index];
+          const isInView = useInView(ref, { once: true, amount: 0.15 });
 
-          const isInView = useInView(ref, {
-            once: true,
-          });
-
-          /* Projects */
           return (
-            <motion.div
+            <motion.article
               ref={ref}
-              key={index}
+              key={project.title}
               variants={{
-                initial: {
-                  // x: -300,
-                  y: 80,
-                  opacity: 0,
-                },
-                animate: {
-                  // x: 0,
-                  y: 0,
-                  opacity: 1,
-                },
+                initial: { y: 50, opacity: 0 },
+                animate: { y: 0, opacity: 1 },
               }}
               initial="initial"
               animate={isInView ? "animate" : "initial"}
               transition={{
-                duration: 1,
-                ease: "linear",
+                duration: 0.65,
+                delay: index * 0.08,
+                ease: [0.22, 1, 0.36, 1],
               }}
-              className="w-full max-w-[400px] bg-gray rounded-xl [--parent-radius:theme(borderRadius.xl)] group"
+              className="group relative flex min-h-[440px] flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#151515]/90 shadow-[0_18px_60px_rgba(0,0,0,0.35)] transition-all duration-500 hover:-translate-y-2 hover:border-secondary/50 hover:shadow-[0_22px_70px_rgba(0,188,251,0.12)]"
             >
-              <ToolTip title={project.title}>
-                {/* Thumbnail */}
-                <div className="overflow-hidden rounded-t-[var(--parent-radius)]">
-                  <img
-                    src={project.thumbnail}
-                    alt={`${project.title}-image`}
-                    className="w-full aspect-video bg-white/40 object-contain group-hover:scale-125 transition-all duration-500 rounded-top-inherit"
-                  />
-                </div>
-              </ToolTip>
+              <div className="relative aspect-[16/10] overflow-hidden bg-white/5">
+                <div className="absolute inset-0 z-10 bg-gradient-to-t from-[#151515] via-transparent to-transparent opacity-70" />
+                <img
+                  src={project.thumbnail}
+                  alt={`${project.title} project preview`}
+                  className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.06]"
+                />
+                <span className="absolute right-4 top-4 z-20 flex items-center gap-1 rounded-full border border-white/10 bg-black/60 px-3 py-1 text-[11px] font-medium text-white/80 backdrop-blur-md">
+                  <ExternalLink size={12} aria-hidden="true" />
+                  Live project
+                </span>
+              </div>
 
-              <div className="w-full flex flex-col justify-center rounded-inherit gap-y-2 p-5">
-                {/* Title */}
-                <p className="text-white/60 text-lg font-medium text-left w-full line-clamp-1 transition-all duration-300 group-hover:text-secondary">
+              <div className="flex flex-1 flex-col p-6">
+                <h3 className="mb-3 text-xl font-semibold text-white transition-colors duration-300 group-hover:text-secondary">
                   {project.title}
-                </p>
+                </h3>
 
-                {/* Date */}
-                {/* <p className="text-white/40 text-xs text-left w-full">
-                  {formatDate(project.completionDate)}
-                </p> */}
-
-                {/* Summary */}
-                <p className="text-white/50 text-sm text-left w-full line-clamp-3">
+                <p className="mb-5 line-clamp-3 text-sm leading-6 text-white/55">
                   {project.summary}
                 </p>
 
-                {/* Technologies */}
-                <div
-                  className="rounded-inherit w-full flex flex-row flex-wrap gap-x-2 gap-y-2 overflow-hidden"
-                  style={{
-                    maxHeight: "calc(2 * (var(--item-height) + var(--gap-y)))",
-                  }}
-                >
-                  {project.technologies.map((technology, index) => {
-                    return (
-                      <div
-                        key={index}
-                        className="rounded-inherit text-secondary text-xs bg-secondary/15 px-2 py-1 inline-block"
-                      >
-                        {technology}
-                      </div>
-                    );
-                  })}
+                <div className="mb-6 flex flex-wrap gap-2">
+                  {project.technologies.slice(0, 5).map((technology) => (
+                    <span
+                      key={technology}
+                      className="rounded-full border border-secondary/15 bg-secondary/10 px-3 py-1 text-[11px] font-medium text-secondary"
+                    >
+                      {technology}
+                    </span>
+                  ))}
                 </div>
 
-                {/* Visit Button */}
-                <button
-                  title={project.liveDemoUrl}
-                  className="rounded-inherit text-white/70 text-sm font-medium bg-secondary/30 px-5 py-1 mt-1"
+                <a
+                  href={project.liveDemoUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`Visit ${project.title} live demo`}
+                  className="mt-auto flex w-full items-center justify-center gap-2 rounded-xl border border-secondary/40 bg-secondary/10 px-5 py-3 text-sm font-semibold text-white transition-all duration-300 hover:border-secondary hover:bg-secondary hover:text-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary focus-visible:ring-offset-2 focus-visible:ring-offset-[#151515]"
                 >
-                  <a
-                    href={project.liveDemoUrl}
-                    target="_blank"
-                    title={project.liveDemoUrl}
-                  >
-                    Visit
-                  </a>
-                </button>
+                  View live project
+                  <ArrowUpRight
+                    size={17}
+                    className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                    aria-hidden="true"
+                  />
+                </a>
               </div>
-            </motion.div>
+            </motion.article>
           );
         })}
       </div>
