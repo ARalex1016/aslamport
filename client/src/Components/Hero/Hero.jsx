@@ -3,7 +3,6 @@ import { motion } from "framer-motion";
 // Components
 import { TypingEffect } from "../TypingEffect ";
 import SocialMedia from "../SocialMedia";
-import { NavLink } from "../Header/Navbar";
 import { ToolTip } from "../TootTip";
 import AboutMe from "../AboutMe/AboutMe";
 import { Bubble3D } from "../Shape3D";
@@ -12,17 +11,6 @@ import { SolarSystem } from "../SolarSystem";
 
 // Store
 import useAboutMeStore from "../../Store/UseAboutMeStore";
-
-const Button = ({ onClick, children, className }) => {
-  return (
-    <button
-      onClick={onClick}
-      className={`sm:text-sm md:text-base text-primary font-medium text-nowrap bg-secondary rounded-md px-3 py-1 hoverBtn ${className}`}
-    >
-      {children}
-    </button>
-  );
-};
 
 const textVariants = {
   initial: {
@@ -111,13 +99,25 @@ const Hero = () => {
           stay for ever.
         </motion.p> */}
 
-        {/* Action Buttons */}
-        <motion.div variants={textVariants} className="flex flex-row gap-x-5">
-          <Button onClick={openAboutMe}>About Me</Button>
-
-          <Button>
-            <NavLink sectionId={"contact"}>Contact Me</NavLink>
-          </Button>
+        {/* Primary action with a quieter secondary action */}
+        <motion.div
+          variants={textVariants}
+          className="mt-3 flex flex-wrap items-center gap-x-6 gap-y-3"
+        >
+          <a
+            href="#projects"
+            className="hoverBtn inline-flex items-center justify-center rounded-md bg-secondary px-5 py-3 text-sm font-semibold text-primary transition-transform duration-300 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary focus-visible:ring-offset-2 focus-visible:ring-offset-black sm:text-base"
+          >
+            View my work
+            <span className="ml-2" aria-hidden="true">↗</span>
+          </a>
+          <button
+            type="button"
+            onClick={openAboutMe}
+            className="text-sm font-medium text-white/65 transition-colors hover:text-white focus-visible:outline-none focus-visible:underline sm:text-base"
+          >
+            About me
+          </button>
         </motion.div>
 
         <SocialMedia className="my-2 sm:invisible mt-10" />
