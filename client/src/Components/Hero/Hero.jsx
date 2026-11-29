@@ -1,7 +1,6 @@
 import { motion } from "framer-motion";
 
 // Components
-import { TypingEffect } from "../TypingEffect ";
 import SocialMedia from "../SocialMedia";
 import { ToolTip } from "../TootTip";
 import AboutMe from "../AboutMe/AboutMe";
@@ -22,7 +21,6 @@ const textVariants = {
     opacity: 1,
     transition: {
       duration: 1,
-      // staggerChildren: 0.1,
     },
   },
 };
@@ -44,12 +42,8 @@ const Hero = () => {
       {/* Image Container */}
       <motion.div
         variants={{
-          initial: {
-            opacity: 0,
-          },
-          animate: {
-            opacity: 1,
-          },
+          initial: { opacity: 0 },
+          animate: { opacity: 1 },
         }}
         initial="initial"
         animate="animate"
@@ -67,15 +61,16 @@ const Hero = () => {
         <ToolTip title={"Aslam"}>
           <img
             src="/Images/profile1.png"
-            alt="Image"
-            loading="lazy"
-            // srcset=""
-            className="size-full rounded-full object-fill"
+            alt="Aslam — full stack web developer"
+            loading="eager"
+            className="size-full rounded-full object-cover"
           />
         </ToolTip>
       </motion.div>
 
-      <SolarSystem />
+      <div className="hidden md:block">
+        <SolarSystem />
+      </div>
 
       {/* Text */}
       <motion.div
@@ -88,16 +83,23 @@ const Hero = () => {
           variants={textVariants}
           className="text-xl md:text-2xl lg:text-4xl xl:text-5xl font-merriweather"
         >
-          Hi It's <span className="text-secondary">Aslam</span>
+          Hi, I'm <span className="text-secondary">Aslam</span>
         </motion.p>
 
-        <TypingEffect className="text-xl md:text-2xl lg:text-4xl xl:text-5xl font-merriweather" />
+        <motion.h1
+          variants={textVariants}
+          className="text-2xl md:text-3xl lg:text-5xl xl:text-6xl font-merriweather font-semibold leading-tight"
+        >
+          Full Stack <span className="text-secondary">Developer</span>
+        </motion.h1>
 
-        {/* <motion.p variants={textVariants} className="text-white/50">
-          I help business owners and busy web developers to design & develop
-          creative websites that fits their vision and attracts the visitors to
-          stay for ever.
-        </motion.p> */}
+        <motion.p
+          variants={textVariants}
+          className="max-w-xl text-sm leading-6 text-white/65 sm:text-base md:text-lg md:leading-7"
+        >
+          I design and build fast, accessible web experiences that turn ideas into
+          polished digital products.
+        </motion.p>
 
         {/* Primary action with a quieter secondary action */}
         <motion.div
@@ -109,7 +111,7 @@ const Hero = () => {
             className="hoverBtn inline-flex items-center justify-center rounded-md bg-secondary px-5 py-3 text-sm font-semibold text-primary transition-transform duration-300 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary focus-visible:ring-offset-2 focus-visible:ring-offset-black sm:text-base"
           >
             View my work
-            <span className="ml-2" aria-hidden="true">↗</span>
+            <span class="ml-2" aria-hidden="true">↗</span>
           </a>
           <button
             type="button"
@@ -125,14 +127,8 @@ const Hero = () => {
 
       <motion.div
         variants={{
-          initial: {
-            opacity: 0,
-            x: 100,
-          },
-          animate: {
-            opacity: 1,
-            x: 0,
-          },
+          initial: { opacity: 0, x: 100 },
+          animate: { opacity: 1, x: 0 },
         }}
         initial="initial"
         animate="animate"
@@ -146,41 +142,6 @@ const Hero = () => {
       >
         <SocialMedia />
       </motion.div>
-
-      {/* Scroll */}
-      {/* <motion.div
-        onClick={handleScrollClick}
-        variants={{
-          initial: {
-            y: 50,
-            opacity: 0,
-            scale: 0,
-          },
-          animate: {
-            y: 0,
-            opacity: 1,
-            scale: 1,
-          },
-        }}
-        initial="initial"
-        animate="animate"
-        transition={{
-          delay: 2,
-          type: "spring",
-          stiffness: 100,
-          damping: 10,
-        }}
-        onAnimationComplete={() => setIsScrollBouncing(true)}
-        className={`text-white absolute top-[100svh] right-1/2 translate-x-1/2 flex flex-col justify-center items-center cursor-pointer ${
-          isScrollBouncing && "animate-bounce"
-        }`}
-        style={{
-          top: `calc(100svh - 36px)`,
-        }}
-      >
-        <span className="text-xs ">Scroll</span>
-        <ArrowDownIcon size={16} />
-      </motion.div> */}
 
       <ScrollIndicator />
     </section>
