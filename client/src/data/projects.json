@@ -8,10 +8,11 @@
         "Node js",
         "MongoDB",
         "Express Js",
-        "Tailwindcss"
+        "Tailwindcss",
+        "Zustand"
       ],
       "completionDate": "2026-5",
-      "summary": "A full-stack E-commerce platform built with React, Node.js, Express, and MongoDB.",
+      "summary": "Designed and developed an Ecommerce Website for a fashion retail business, featuring clothing, footwear, bags, and accessories, with product listings and online shopping functionality.",
       "liveDemoUrl": "https://trendzo.netlify.app/",
       "sourceCodeUrl": "",
       "features": ["Responsive design", "Authentication system"],
